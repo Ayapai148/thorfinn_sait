@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thorfinn | Vinland Saga</title>
+    <meta name="description" content="Сайт-визитка, посвященный Торфинну из Саги о Винланде.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="header__logo" data-i18n="header_logo">THORFINN</a>
+        
+        <div class="header__nav" id="nav-menu">
+            <ul class="nav__list">
+                <li><a href="#bio" class="nav__link" data-i18n="nav_bio">О персонаже</a></li>
+                <li><a href="#evolution" class="nav__link" data-i18n="nav_evo">Путь героя</a></li>
+                <li><a href="#philosophy" class="nav__link" data-i18n="nav_phil">Философия</a></li>
+                <li><a href="#gallery" class="nav__link" data-i18n="nav_gal">Галерея</a></li>
+                <li><a href="#contact" class="nav__link" data-i18n="nav_contact">Контакты</a></li>
+            </ul>
+            
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+                <button class="lang-btn" onclick="setLang('en')">EN</button>
+            </div>
+        </div>
+
+        <button class="burger" id="burger" aria-label="Меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero__content">
+                <h1 class="hero__title" data-i18n="hero_title">THORFINN</h1>
+                <p class="hero__quote" data-i18n="hero_quote">«У тебя нет врагов»</p>
+                <a href="#bio" class="btn" data-i18n="hero_btn">Узнать больше</a>
+            </div>
+        </section>
+
+        <section class="bio" id="bio">
+            <div class="container">
+                <div class="bio__grid">
+                    <div class="bio__text">
+                        <h2 data-i18n="bio_title">О персонаже</h2>
+                        <p data-i18n="bio_p1">Торфинн - главный герой «Саги о Винланде». Его путь начинается в Исландии, но трагическая гибель отца, Торса, навсегда меняет его судьбу. Ведомый жаждой мести, он становится частью отряда наемников Аскеладда.</p>
+                        <p data-i18n="bio_p2">Годы, проведенные в боях, превращают его в безжалостного воина. Однако, потеряв цель и оказавшись в рабстве, Торфинн постепенно осознает истинную ценность жизни. Он отказывается от насилия и отправляется на поиски Винланда — земли без войн и рабства.</p>
+                    </div>
+                    <div class="bio__image">
+                        <img src="assets/bio.jpg" alt="Торфинн" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="evolution" id="evolution">
+            <div class="container">
+                <h2 class="section-title" data-i18n="evo_title">Путь Героя</h2>
+                <div class="evo__grid">
+                    <div class="evo-card">
+                        <div class="evo-card__img-wrapper">
+                            <img src="assets/evo-child.jpg" alt="Торфинн в детстве" loading="lazy">
+                        </div>
+                        <div class="evo-card__content">
+                            <h3 class="evo-card__title" data-i18n="evo_c1_title">Ребёнок</h3>
+                            <p class="evo-card__desc" data-i18n="evo_c1_desc">Мирный мальчик, воспитанный отцом-пацифистом, мечтающий о приключениях.</p>
+                        </div>
+                    </div>
+                    <div class="evo-card">
+                        <div class="evo-card__img-wrapper">
+                            <img src="assets/evo-avenger.jpg" alt="Торфинн-мститель" loading="lazy">
+                        </div>
+                        <div class="evo-card__content">
+                            <h3 class="evo-card__title" data-i18n="evo_c2_title">Мститель</h3>
+                            <p class="evo-card__desc" data-i18n="evo_c2_desc">Озлобленный юноша, ослепленный ненавистью к Аскеладду и жаждой крови.</p>
+                        </div>
+                    </div>
+                    <div class="evo-card">
+                        <div class="evo-card__img-wrapper">
+                            <img src="assets/evo-slave.jpg" alt="Торфинн-раб" loading="lazy">
+                        </div>
+                        <div class="evo-card__content">
+                            <h3 class="evo-card__title" data-i18n="evo_c3_title">Раб</h3>
+                            <p class="evo-card__desc" data-i18n="evo_c3_desc">Сломленный воин, который заново учится жить, трудиться и прощать.</p>
+                        </div>
+                    </div>
+                    <div class="evo-card">
+                        <div class="evo-card__img-wrapper">
+                            <img src="assets/evo-seeker.jpg" alt="Торфинн-искатель" loading="lazy">
+                        </div>
+                        <div class="evo-card__content">
+                            <h3 class="evo-card__title" data-i18n="evo_c4_title">Искатель</h3>
+                            <p class="evo-card__desc" data-i18n="evo_c4_desc">Человек, нашедший внутренний покой и стремящийся создать Винланд.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="philosophy" id="philosophy">
+            <div class="container">
+                <h2 class="section-title" data-i18n="phil_title">Философия</h2>
+                <div class="quote-box">
+                    <p class="quote-text" data-i18n="phil_q1">«У тебя нет врагов. Нет никого, кому можно было бы повредить».</p>
+                    <p class="quote-author">— Торс</p>
+                </div>
+                <br><br>
+                <div class="quote-box">
+                    <p class="quote-text" data-i18n="phil_q2">«Настоящий воин не нуждается в мече».</p>
+                    <p class="quote-author">— Торфинн</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <h2 class="section-title" data-i18n="gal_title">Галерея</h2>
+                <div class="gallery__grid" id="gallery-grid">
+                    <div class="gallery__item"><img src="assets/gal-1.jpg" alt="Арт 1" loading="lazy"></div>
+                    <div class="gallery__item"><img src="assets/gal-2.jpg" alt="Арт 2" loading="lazy"></div>
+                    <div class="gallery__item"><img src="assets/gal-3.jpg" alt="Арт 3" loading="lazy"></div>
+                    <div class="gallery__item"><img src="assets/gal-4.jpg" alt="Арт 4" loading="lazy"></div>
+                    <div class="gallery__item"><img src="assets/gal-5.jpg" alt="Арт 5" loading="lazy"></div>
+                    <div class="gallery__item"><img src="assets/gal-6.jpg" alt="Арт 6" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title" data-i18n="contact_title">Обратная связь</h2>
+                <form class="contact__form" id="contact-form" action="https://formspree.io/f/YOUR_ID" method="POST">
+                    <div class="form-group">
+                        <label for="name" data-i18n="form_name">Имя</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-message" data-i18n="form_err_name">Пожалуйста, введите имя</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="form_email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message" data-i18n="form_err_email">Введите корректный email</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-i18n="form_msg">Сообщение</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <span class="error-message" data-i18n="form_err_msg">Сообщение слишком короткое</span>
+                    </div>
+                    <button type="submit" class="btn" data-i18n="form_btn">Отправить</button>
+                    <div class="form-status" id="form-status" data-i18n="form_success">Сообщение успешно отправлено!</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__links">
+                <a href="#" target="_blank">Twitter</a>
+                <a href="#" target="_blank">YouTube</a>
+                <a href="https://kodansha.us/series/vinland-saga/" target="_blank">Kodansha</a>
+            </div>
+            <p class="footer__copy" data-i18n="footer_copy">Фан-сайт. Все права на персонажа принадлежат Макото Юкимуре и Kodansha. &copy; 2024</p>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox__close" id="lightbox-close">&times;</button>
+        <button class="lightbox__prev" id="lightbox-prev">&#10094;</button>
+        <img src="" alt="Увеличенное изображение" class="lightbox__img" id="lightbox-img">
+        <button class="lightbox__next" id="lightbox-next">&#10095;</button>
+    </div>
+
+    <!-- Подключение JS -->
+    <script src="scripts/script.js"></script>
+</body>
+</html>
