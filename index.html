@@ -110,17 +110,34 @@
             </div>
         </section>
 
-        <section class="philosophy" id="philosophy">
+                <section class="philosophy" id="philosophy">
             <div class="container">
                 <h2 class="section-title" data-i18n="phil_title">Философия</h2>
-                <div class="quote-box">
-                    <p class="quote-text" data-i18n="phil_q1">«У тебя нет врагов. Нет никого, кому можно было бы повредить».</p>
-                    <p class="quote-author">— Торс</p>
-                </div>
-                <br><br>
-                <div class="quote-box">
-                    <p class="quote-text" data-i18n="phil_q2">«Настоящий воин не нуждается в мече».</p>
-                    <p class="quote-author">— Торфинн</p>
+                
+                <div class="quote-slider-wrapper">
+                    <!-- Левая стрелка -->
+                    <button class="quote-btn quote-prev" id="quote-prev" aria-label="Предыдущая цитата">&#10094;</button>
+                    
+                    <!-- Контейнер с цитатами -->
+                    <div class="quote-container">
+                        <div class="quote-slide active">
+                            <p class="quote-text" data-i18n="phil_q1">«Настоящий воин не нуждается в мече».</p>
+                            <p class="quote-author">— Торфинн</p>
+                        </div>
+                        
+                        <div class="quote-slide">
+                            <p class="quote-text" data-i18n="phil_q2">«У меня нет врагов».</p>
+                            <p class="quote-author">— Торфинн</p>
+                        </div>
+                        
+                        <div class="quote-slide">
+                            <p class="quote-text" data-i18n="phil_q3">«Я создам Винланд».</p>
+                            <p class="quote-author">— Торфинн</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Правая стрелка -->
+                    <button class="quote-btn quote-next" id="quote-next" aria-label="Следующая цитата">&#10095;</button>
                 </div>
             </div>
         </section>
@@ -142,7 +159,7 @@
         <section class="contact" id="contact">
             <div class="container">
                 <h2 class="section-title" data-i18n="contact_title">Обратная связь</h2>
-                <form class="contact__form" id="contact-form" action="https://formspree.io/f/YOUR_ID" method="POST">
+                <form class="contact__form" id="contact-form" action="https://formspree.io/f/xbgyjzgj" method="POST">
                     <div class="form-group">
                         <label for="name" data-i18n="form_name">Имя</label>
                         <input type="text" id="name" name="name" required>
@@ -168,8 +185,6 @@
     <footer class="footer">
         <div class="container">
             <div class="footer__links">
-                <a href="#" target="_blank">Twitter</a>
-                <a href="#" target="_blank">YouTube</a>
                 <a href="https://kodansha.us/series/vinland-saga/" target="_blank">Kodansha</a>
             </div>
             <p class="footer__copy" data-i18n="footer_copy">Фан-сайт. Все права на персонажа принадлежат Макото Юкимуре и Kodansha. &copy; 2024</p>

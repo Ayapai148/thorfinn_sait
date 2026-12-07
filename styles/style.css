@@ -437,6 +437,7 @@ ul {
     object-fit: contain;
     border-radius: 5px;
     box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    cursor: zoom-out; 
 }
 
 .lightbox__close {
@@ -588,4 +589,75 @@ ul {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   PHILOSOPHY SLIDER
+   ========================================= */
+.quote-slider-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.quote-container {
+    position: relative;
+    width: 100%;
+    min-height: 200px; /* Чтобы блок не прыгал при смене цитат */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.quote-slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+}
+
+.quote-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.quote-btn {
+    background: none;
+    border: none;
+    font-size: 3rem;
+    color: var(--c-gold);
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+    z-index: 10;
+    padding: 10px;
+}
+
+.quote-btn:hover {
+    transform: scale(1.2);
+    color: var(--text-main);
+}
+
+/* =========================================
+   RESPONSIVE (добавь в responsive.css)
+   ========================================= */
+@media (max-width: 768px) {
+    .quote-slider-wrapper {
+        gap: 10px;
+    }
+    .quote-btn {
+        font-size: 1.5rem;
+    }
+    .quote-container {
+        min-height: 250px; /* На мобилках текст занимает больше строк */
+    }
 }

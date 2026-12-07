@@ -90,8 +90,9 @@ const translations = {
         evo_c4_title: "Искатель",
         evo_c4_desc: "Человек, нашедший внутренний покой и стремящийся создать Винланд.",
         phil_title: "Философия",
-        phil_q1: "«У тебя нет врагов. Нет никого, кому можно было бы повредить».",
-        phil_q2: "«Настоящий воин не нуждается в мече».",
+        phil_q1: "«Настоящий воин не нуждается в мече».",
+        phil_q2: "«У меня нет врагов».",
+        phil_q3: "«Я создам Винланд».",
         gal_title: "Галерея",
         contact_title: "Обратная связь",
         form_name: "Имя",
@@ -127,8 +128,9 @@ const translations = {
         evo_c4_title: "Seeker",
         evo_c4_desc: "A man who found inner peace and strives to create Vinland.",
         phil_title: "Philosophy",
-        phil_q1: "\"You have no enemies. There is no one you can hurt.\"",
-        phil_q2: "\"A true warrior doesn't need a sword.\"",
+        phil_q1: "\"A true warrior doesn't need a sword.\"",
+        phil_q2: "\"I have no enemies.\"",
+        phil_q3: "\"I will create Vinland.\"",
         gal_title: "Gallery",
         contact_title: "Contact",
         form_name: "Name",
@@ -183,6 +185,21 @@ document.querySelectorAll('.nav__link').forEach(link => {
         burger.classList.remove('active');
     });
 });
+// Закрытие меню при клике вне его области
+document.addEventListener('click', (e) => {
+    // Проверяем, открыто ли меню
+    const isMenuOpen = navMenu.classList.contains('open');
+    
+    // Проверяем, куда именно кликнул пользователь
+    const isClickInsideMenu = navMenu.contains(e.target);
+    const isClickOnBurger = burger.contains(e.target);
+
+    // Если меню открыто, и клик был НЕ по меню и НЕ по кнопке-бургеру — закрываем
+    if (isMenuOpen && !isClickInsideMenu && !isClickOnBurger) {
+        navMenu.classList.remove('open');
+        burger.classList.remove('active');
+    }
+});
 
 
 /* =========================================
@@ -228,8 +245,14 @@ lightboxClose.addEventListener('click', closeLightbox);
 lightboxNext.addEventListener('click', showNext);
 lightboxPrev.addEventListener('click', showPrev);
 
+// Закрытие при клике на фон ИЛИ на само изображение (удобно для мобилок)
 lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+    // Если кликнули не на кнопки (стрелки/крестик), а на фон или картинку
+    if (!e.target.classList.contains('lightbox__prev') && 
+        !e.target.classList.contains('lightbox__next') && 
+        !e.target.classList.contains('lightbox__close')) {
+        closeLightbox();
+    }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -241,18 +264,21 @@ document.addEventListener('keydown', (e) => {
 
 
 /* =========================================
-   5. FORM VALIDATION
+   5. FORM VALIDATION & SUBMISSION (AJAX)
    ========================================= */
 const form = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
+form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // Отменяем перезагрузку страницы
     
     let isValid = true;
     
+    // Очищаем предыдущие ошибки
     form.querySelectorAll('.form-group').forEach(grp => grp.classList.remove('error'));
+    formStatus.classList.remove('success', 'error');
     
+    // Валидация полей
     const name = document.getElementById('name');
     if (name.value.trim() === '') {
         name.parentElement.classList.add('error');
@@ -272,12 +298,96 @@ form.addEventListener('submit', (e) => {
         isValid = false;
     }
     
+    // Если валидация прошла успешно — отправляем на Formspree
     if (isValid) {
-        formStatus.classList.add('success');
-        form.reset();
+        // Собираем данные формы
+        const formData = new FormData(form);
         
-        setTimeout(() => {
-            formStatus.classList.remove('success');
-        }, 5000);
+        try {
+            // Отправляем AJAX запрос на Formspree
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json' // Говорим, что ждем JSON в ответ
+                }
+            });
+            
+            if (response.ok) {
+                // Успех!
+                formStatus.textContent = "Сообщение успешно отправлено!";
+                formStatus.classList.add('success');
+                form.reset(); // Очищаем поля
+                
+                // Скрываем сообщение через 5 секунд
+                setTimeout(() => {
+                    formStatus.classList.remove('success');
+                }, 5000);
+            } else {
+                // Formspree вернул ошибку (например, неверный ID или спам)
+                throw new Error('Ошибка отправки');
+            }
+        } catch (error) {
+            // Ошибка сети или сервера
+            formStatus.textContent = "Произошла ошибка при отправке. Попробуйте позже.";
+            formStatus.classList.add('error');
+        }
     }
 });
+
+/* =========================================
+   6. PHILOSOPHY QUOTE SLIDER (Auto & Manual)
+   ========================================= */
+const quoteSlides = document.querySelectorAll('.quote-slide');
+const quotePrevBtn = document.getElementById('quote-prev');
+const quoteNextBtn = document.getElementById('quote-next');
+
+let currentQuoteIndex = 0;
+let quoteInterval;
+
+// Функция показа конкретной цитаты
+function showQuote(index) {
+    // Убираем активный класс у всех
+    quoteSlides.forEach(slide => slide.classList.remove('active'));
+    
+    // Зацикливаем индекс (если дошел до конца - идет в начало)
+    currentQuoteIndex = (index + quoteSlides.length) % quoteSlides.length;
+    
+    // Добавляем активный класс нужной цитате
+    quoteSlides[currentQuoteIndex].classList.add('active');
+}
+
+// Функции переключения
+function nextQuote() {
+    showQuote(currentQuoteIndex + 1);
+}
+
+function prevQuote() {
+    showQuote(currentQuoteIndex - 1);
+}
+
+// Автопрокрутка (каждые 5 секунд)
+function startQuoteTimer() {
+    clearInterval(quoteInterval); // Очищаем старый таймер
+    quoteInterval = setInterval(nextQuote, 5000); 
+}
+
+// Сброс таймера (чтобы при клике на стрелку автопрокрутка не срабатывала мгновенно)
+function resetQuoteTimer() {
+    clearInterval(quoteInterval);
+    startQuoteTimer();
+}
+
+// Слушатели событий для кнопок
+quoteNextBtn.addEventListener('click', () => {
+    nextQuote();
+    resetQuoteTimer(); // Сбрасываем таймер после ручного клика
+});
+
+quotePrevBtn.addEventListener('click', () => {
+    prevQuote();
+    resetQuoteTimer();
+});
+
+// Запускаем автопрокрутку при загрузке страницы
+startQuoteTimer();
