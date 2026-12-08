@@ -27,10 +27,10 @@
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
 
-*   **HTML5:** Семантическая разметка (`<header>`, `<main>`, `<section>`, `<footer>`).
-*   **CSS3:** Flexbox, CSS Grid, Media Queries, CSS Variables (Custom Properties).
-*   **JavaScript (ES6+):** Работа с DOM, обработка событий, `requestAnimationFrame`, `fetch API`, `localStorage`.
-*   **Сторонние сервисы:** Formspree, GitHub Pages.
+*   **HTML5:** 
+*   **CSS3:** 
+*   **JavaScript:** 
+*   **Сторонние сервисы:** 
 
 ---
 
